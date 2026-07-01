@@ -20,10 +20,11 @@ const projects = [
     github: "https://github.com/noahbedouch/noahbedou.ch",
   },
   {
-    title: "Project 3",
-    image: "/noah.jpg",
-    description: "yo",
-    link: "",
+    title: "A Tiki in Time",
+    image: "/ATIT.png",
+    description:
+      "A Tiki in Time is a small, 2D puzzle game created as a 6 month anniversary surprise for my girlfriend.",
+    link: "https://noahbedouch.itch.io/a-tiki-in-time",
     github: "",
   },
 ];
