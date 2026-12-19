@@ -42,7 +42,7 @@ export function Navbar() {
               target="_blank"
               className="group relative hidden h-9 items-center justify-center overflow-hidden rounded-lg border border-[#84DCC6] bg-[#84DCC6] px-4 text-sm font-bold text-black shadow-sm transition-colors duration-200 hover:border-white hover:bg-white md:inline-flex"
             >
-              <span className="relative z-10 inline-flex items-center justify-center leading-none transition-transform duration-200 group-hover:translate-y-[160%]">
+              <span className="relative z-10 inline-flex h-full items-center justify-center leading-none transition-transform duration-200 group-hover:translate-y-[160%]">
                 Resume
               </span>
               <span className="absolute inset-0 flex items-center justify-center translate-y-[160%] leading-none transition-transform duration-200 group-hover:translate-y-0">
