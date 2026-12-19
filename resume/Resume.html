@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Noah Bedouch - Resume</title>
+<style>
+  @page { size: Letter; margin: 0.45in 0.55in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 10.5pt;
+    line-height: 1.2;
+    color: #000;
+  }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; margin-bottom: 6pt; }
+  h1 { font-size: 22pt; font-weight: bold; letter-spacing: 0.5pt; }
+  .contact { margin-top: 2pt; font-size: 10.5pt; }
+  .contact span + span::before { content: "|"; margin: 0 6pt; }
+  h2 {
+    font-size: 11.5pt;
+    font-variant: small-caps;
+    letter-spacing: 0.6pt;
+    border-bottom: 0.8pt solid #000;
+    margin: 7pt 0 3pt;
+    padding-bottom: 1pt;
+  }
+  .entry { margin-bottom: 4pt; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .row .right { white-space: nowrap; text-align: right; }
+  .title { font-weight: bold; }
+  .sub { font-style: italic; }
+  .stack { font-style: italic; font-weight: normal; }
+  ul { margin: 1.5pt 0 0 15pt; }
+  li { margin-bottom: 1pt; padding-left: 1pt; }
+  .skills p { margin-bottom: 1.5pt; }
+  .skills b { font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Noah Bedouch</h1>
+  <div class="contact">
+    <span><a href="mailto:noahbedouch@gmail.com">noahbedouch@gmail.com</a></span>
+    <span><a href="https://noahbedou.ch">noahbedou.ch</a></span>
+    <span><a href="https://github.com/noahbedouch">github.com/noahbedouch</a></span>
+    <span><a href="https://www.linkedin.com/in/noahbedouch/">linkedin.com/in/noahbedouch</a></span>
+  </div>
+</header>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span class="title">Stanford University</span><span class="right">Stanford, CA</span></div>
+  <div class="row"><span class="sub">B.S. Computer Science &middot; GPA: 3.5</span><span class="right sub">Expected Spring 2030</span></div>
+  <div>Relevant Coursework: CS106B (Programming Abstractions), Math 51 (Linear Algebra &amp; Multivariable Calculus)</div>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">Clovis North High School</span><span class="right">Fresno, CA</span></div>
+  <div class="row"><span class="sub">GPA: 4.49 &middot; AP Scholar with Distinction &middot; Principal's Honor Roll &middot; CSF</span><span class="right sub">Graduated Spring 2026</span></div>
+  <div>AP Exams: Computer Science A (5), Calculus BC (5), Physics C: Mechanics (5), Physics C: E&amp;M (4), plus 10 more at 5</div>
+</div>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> Python, TypeScript, JavaScript, Java, C++, SQL, HTML/CSS</p>
+  <p><b>Frameworks &amp; Libraries:</b> FastAPI, Pydantic, SQLAlchemy, Alembic, React, Next.js, Svelte, Vite, Tailwind CSS, WPILib</p>
+  <p><b>AI / LLM:</b> Anthropic Claude API, tool-use agent loops, LLM evaluation harnesses, prompt design, API cost controls</p>
+  <p><b>Data &amp; Infrastructure:</b> PostgreSQL (trigram indexing, query plans), MongoDB, Docker, GitHub Actions CI, Netlify, Render</p>
+  <p><b>Testing &amp; Tooling:</b> pytest, Vitest, React Testing Library, mypy (strict), Ruff, ESLint, Git, uv</p>
+  <p><b>Hardware &amp; Other:</b> Arduino, 3D printing, Godot game engine</p>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="row">
+    <span><span class="title">PartScout</span> | <span class="stack">Python, FastAPI, React, TypeScript, PostgreSQL, Claude API</span></span>
+    <span class="right"><a href="https://partscoutdemo.netlify.app/">Live demo</a> | <a href="https://github.com/noahbedouch/partscout">github.com/noahbedouch/partscout</a></span>
+  </div>
+  <ul>
+    <li>Built a full-stack app that turns a plain-English hardware project into a verified parts list; a Claude agent uses tool calls to search a structured parts catalog and submit designs with quantities, prices, and power and signal connections.</li>
+    <li>Wrote a deterministic Python verifier that walks the power tree to check voltage ranges, peak current per supply, logic levels, pin and I2C conflicts, and budget; it returns specific errors to the agent, and the wiring instructions are generated from the checked design, so they always match what was verified.</li>
+    <li>Built an eval harness that grades the agent deterministically on 23 cases with hand-built reference answers: 23/23 passed (21 on the first answer) for $0.08 in API cost. Exposing the verifier's power checks to the agent as a dry-run tool took power-error retries from 3 per run to 0.</li>
+    <li>Deployed on Netlify and Render with per-call spend metering and rate limits; added a PostgreSQL catalog (SQLAlchemy, Alembic, trigram indexes), benchmarked at 100k parts; GitHub Actions CI runs 300+ tests plus strict type checks and linting.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row">
+    <span><span class="title">Competition Scouting App</span> | <span class="stack">Svelte, JavaScript</span></span>
+    <span class="right">FIRST Robotics Team 6305</span>
+  </div>
+  <ul>
+    <li>Built a live match-data tracking and aggregation web app for FIRST Robotics competitions; compiled team performance data in real time to inform alliance selection decisions.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row">
+    <span><span class="title">BritishToastGames</span> | <span class="stack">Co-founder &middot; Godot</span></span>
+    <span class="right"><a href="https://britishtoastgames.itch.io/find-a-way-out">britishtoastgames.itch.io</a></span>
+  </div>
+  <ul>
+    <li>Co-founded an indie game studio; built and shipped <i>Find A Way Out</i>, a 2D wave-survival game, for the 2025 GMTK Game Jam, released on itch.io.</li>
+    <li>Developing an additional title and the studio's public website.</li>
+  </ul>
+</div>
+
+<h2>Leadership</h2>
+<div class="entry">
+  <div class="row"><span class="title">FIRST Robotics Team 6305</span><span class="right">Summer 2021 &ndash; Spring 2026</span></div>
+  <div class="sub">Director of Programming</div>
+  <ul>
+    <li>Led software development for the competition robot; wrote autonomous routines, drive code, and mechanism control in Java with WPILib, using control systems and sensor integration.</li>
+    <li>Taught Java programming fundamentals and WPILib to a team of 10+ student programmers.</li>
+  </ul>
+</div>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><span class="title">Screenworks &ndash; Smartphone, Tablet &amp; PC Repair</span><span class="right">Fresno, CA</span></div>
+  <div class="row"><span class="sub">Hybrid Technician</span><span class="right sub">Summer 2024 &ndash; Summer 2026</span></div>
+  <ul>
+    <li>Diagnosed and repaired hardware and software faults on smartphones, tablets, and PCs.</li>
+    <li>Ran front-desk customer support, including device check-ins, diagnostics, and sales.</li>
+  </ul>
+</div>
+
+</body>
+</html>
