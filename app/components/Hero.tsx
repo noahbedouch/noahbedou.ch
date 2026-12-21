@@ -65,7 +65,7 @@ export function Hero() {
             </h1>
 
             <p className="max-w-xl text-[#95A3B3] text-lg leading-relaxed">
-              I&apos;m an incoming Freshman at{" "}
+              I&apos;m a Freshman at{" "}
               <span className="font-bold text-[#84DCC6]">
                 Stanford University
               </span>
